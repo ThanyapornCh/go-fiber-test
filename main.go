@@ -12,5 +12,30 @@ func main() {
 		return c.SendString("Hello, World!")
 	})
 
+	type Person struct {
+		Name string `json:"name"`
+		Pass string `json:"pass"`
+	}
+	app.Post("/", func(c fiber.Ctx) error {
+		p := new(Person)
+ 
+		if err := c.Bind().Body(&p); err != nil {
+			return err
+		}
+ 
+		log.Println(p.Name) // john
+		log.Println(p.Pass) // doe
+		str := p.Name + p.Pass
+		return c.JSON(str)
+	})
+
+	app.Get("/user/:name", func(c fiber.Ctx) error {
+		str := "hello ==> " + c.Params("name")
+		return c.JSON(str)
+	})
+
+ 
+ 
+
 	log.Fatal(app.Listen(":3000"))
 }
