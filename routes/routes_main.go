@@ -3,12 +3,12 @@ package routes
 import (
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/basicauth"
-	"log"
-	"github.com/go-playground/validator/v10"
-	"go-fiber-api/controllers"
+	// "log"
+	// "github.com/go-playground/validator/v10"
+	"go-fiber-test/controllers"
 )
 
-func SetupRoutes(app fiber.App) {
+func SetupRoutes(app *fiber.App) {
 	app.Use(basicauth.New(basicauth.Config{
 		// Provide a minimal config
 	
@@ -25,41 +25,14 @@ func SetupRoutes(app fiber.App) {
 	// api/v1
 	api := app.Group("/api")
 	v1 := api.Group("/v1")
-
 	v1.Get("/", controllers.HelloTest)
-
-	
 	v1.Post("/", controllers.BindBodyTest)
+	v1.Get("/user/:name", controllers.ParamsTest)
+	v1.Post("/inet", controllers.QueryTest)
+	v1.Post("/valid", controllers.ValidatorTest) 
 
-	v1.Get("/user/:name", func(c fiber.Ctx) error {
-		str := "hello ==> " + c.Params("name")
-		return c.JSON(str)
-	})
+	v2 := api.Group("/v2")
+	v2.Get("/", controllers.HelloTestV2)
 
-	v1.Post("/inet", func(c fiber.Ctx) error {
-        a := c.Query("search")
-        str := "my search is  " + a
-        return c.JSON(str)
-    })
-
-	v1.Post("/valid", func(c fiber.Ctx) error {
-		//Connect to database
-		type User struct {
-			Name     string `json:"name" validate:"required,min=3,max=32"`
-			IsActive *bool  `json:"is_active" validate:"required"`
-			Email    string `json:"email,omitempty" validate:"required,email,min=3,max=32"`
-		}
-		user := new(User)
-		if err := c.Bind().Body(&user); err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
-				"message": err.Error(),
-			})
-		}
-		validate := validator.New()
-		errors := validate.Struct(user)
-		if errors != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(errors.Error())
-		}
-		return c.JSON(user)
-	}) 
 }
+

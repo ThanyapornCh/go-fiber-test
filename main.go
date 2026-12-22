@@ -2,10 +2,10 @@ package main
 
 import (
 	"github.com/gofiber/fiber/v3"
-	"github.com/gofiber/fiber/v3/middleware/basicauth"
+	// "github.com/gofiber/fiber/v3/middleware/basicauth"
 	"log"
-	"github.com/go-playground/validator/v10"
-	"go-fiber-api/routes"
+	// "github.com/go-playground/validator/v10"
+	"go-fiber-test/routes"
 )
 
 func main() {
