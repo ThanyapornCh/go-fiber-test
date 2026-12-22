@@ -34,5 +34,15 @@ func SetupRoutes(app *fiber.App) {
 	v2 := api.Group("/v2")
 	v2.Get("/", controllers.HelloTestV2)
 
+	//CRUD dogs
+	dog := v1.Group("/dog")
+	dog.Get("", controllers.GetDogs)
+	dog.Get("/filter", controllers.GetDog)
+	dog.Get("/json", controllers.GetDogsJson)
+	dog.Post("/", controllers.AddDog)
+	dog.Put("/:id", controllers.UpdateDog)
+	dog.Delete("/:id", controllers.RemoveDog)
+	
+
 }
 
