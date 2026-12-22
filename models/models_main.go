@@ -10,3 +10,9 @@ type User struct {
 	IsActive *bool  `json:"is_active" validate:"required"`
 	Email    string `json:"email,omitempty" validate:"required,email,min=3,max=32"`
 }
+
+type Dogs struct {
+	gorm.Model 
+	Name string `json:"name"`
+	DogID int `json:"dog_id"`
+   }
